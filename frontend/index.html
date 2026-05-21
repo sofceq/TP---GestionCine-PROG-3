@@ -38,6 +38,8 @@
                 type="text"
                 id="movie-title"
                 placeholder="Ej: Interstellar"
+                pattern=".*\S.*"
+                title="El título no puede estar vacío ni contener solo espacios."
                 required
               />
             </div>
@@ -50,6 +52,8 @@
                 type="text"
                 id="movie-director"
                 placeholder="Ej: Christopher Nolan"
+                pattern=".*\S.*"
+                title="El nombre del director no puede estar vacío."
                 required
               />
             </div>
@@ -69,7 +73,8 @@
                 id="movie-year"
                 placeholder="Ej: 2014"
                 min="1888"
-                max="2099"
+                max="2030"
+                title="Por favor, ingresá un año válido entre 1888 y 2030."
                 required
               />
             </div>
@@ -80,6 +85,8 @@
                 id="movie-duration"
                 placeholder="Ej: 169"
                 min="1"
+                max="600"
+                title="La duración debe ser mayor a 0 minutos."
                 required
               />
             </div>
@@ -115,10 +122,9 @@
       </section>
     </main>
 
-    <!-- confirmación -->
     <div id="modal-overlay" class="modal-overlay hidden">
       <div class="modal">
-        <p>¿Está seguro de que queire eliminar esta película?</p>
+        <p>¿Está seguro de que quiere eliminar esta película?</p>
         <div class="modal-actions">
           <button id="modal-confirm" class="btn-danger">Eliminar</button>
           <button id="modal-cancel" class="btn-secondary">Cancelar</button>
