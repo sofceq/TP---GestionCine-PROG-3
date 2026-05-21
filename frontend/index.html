@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">📽.ᐟ</span>
+          <span class="logo-text">CINEAPP</span>
+        </div>
+        <p class="header-sub">Gestión de Películas</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <div class="section-label">— AGREGAR / EDITAR</div>
+        <form id="movie-form">
+          <input type="hidden" id="editing-id" />
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="movie-title">Título</label>
+              <input
+                type="text"
+                id="movie-title"
+                placeholder="Ej: Interstellar"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="movie-director">Director</label>
+              <input
+                type="text"
+                id="movie-director"
+                placeholder="Ej: Christopher Nolan"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="movie-genre">Género</label>
+              <select id="movie-genre" required>
+                <option value="">Seleccioná un género</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="movie-year">Año</label>
+              <input
+                type="number"
+                id="movie-year"
+                placeholder="Ej: 2014"
+                min="1888"
+                max="2099"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="movie-duration">Duración (min)</label>
+              <input
+                type="number"
+                id="movie-duration"
+                placeholder="Ej: 169"
+                min="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="movie-synopsis">Sinopsis</label>
+              <textarea
+                id="movie-synopsis"
+                placeholder="Escribí una breve sinopsis..."
+                rows="3"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit">Agregar Película</button>
+            <button type="button" id="btn-cancel" class="btn-secondary hidden">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <div class="section-label">— CATÁLOGO</div>
+        <div id="movies-count" class="movies-count"></div>
+        <div id="movies-grid" class="movies-grid">
+          <div class="loading">Cargando películas...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- confirmación -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <p>¿Está seguro de que queire eliminar esta película?</p>
+        <div class="modal-actions">
+          <button id="modal-confirm" class="btn-danger">Eliminar</button>
+          <button id="modal-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
