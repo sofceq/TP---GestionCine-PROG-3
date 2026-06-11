@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+
+    <!-- ── VISTA LOGIN ── -->
+    <div id="vista-login" class="vista auth-vista hidden">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-icon">📽.ᐟ</span>
+          <span class="logo-text">CINEAPP</span>
+        </div>
+        <h2 class="auth-title">Iniciar sesión</h2>
+
+        <p id="login-success" class="msg-success hidden"></p>
+        <p id="login-error" class="msg-error hidden"></p>
+
+        <form id="form-login" novalidate>
+          <div class="form-group full">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group full">
+            <label for="login-password">Contraseña</label>
+            <input
+              id="login-password"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" id="btn-login">Ingresar</button>
+        </form>
+
+        <p class="auth-switch">
+          ¿No tenés cuenta?
+          <button id="ir-a-register" class="btn-link">Registrarse</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── VISTA REGISTER ── -->
+    <div id="vista-register" class="vista auth-vista hidden">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-icon">📽.ᐟ</span>
+          <span class="logo-text">CINEAPP</span>
+        </div>
+        <h2 class="auth-title">Crear cuenta</h2>
+
+        <p id="register-error" class="msg-error hidden"></p>
+
+        <form id="form-register" novalidate>
+          <div class="form-group full">
+            <label for="register-name">Nombre</label>
+            <input
+              id="register-name"
+              type="text"
+              placeholder="Tu nombre"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group full">
+            <label for="register-email">Email</label>
+            <input
+              id="register-email"
+              type="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group full">
+            <label for="register-password">Contraseña</label>
+            <input
+              id="register-password"
+              type="password"
+              placeholder="Mínimo 6 caracteres"
+              autocomplete="new-password"
+            />
+          </div>
+          <div class="form-group full">
+            <label for="register-confirm">Confirmar contraseña</label>
+            <input
+              id="register-confirm"
+              type="password"
+              placeholder="Repetí tu contraseña"
+              autocomplete="new-password"
+            />
+          </div>
+          <button type="submit" id="btn-register">Crear cuenta</button>
+        </form>
+
+        <p class="auth-switch">
+          ¿Ya tenés cuenta?
+          <button id="ir-a-login" class="btn-link">Iniciar sesión</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── VISTA APP ── -->
+    <div id="vista-app" class="vista hidden">
+      <header>
+        <div class="header-inner">
+          <div class="logo">
+            <span class="logo-icon">📽.ᐟ</span>
+            <span class="logo-text">CINEAPP</span>
+          </div>
+          <div class="header-user">
+            <p class="header-sub">Hola, <span id="user-name"></span></p>
+            <button id="btn-logout" class="btn-logout">Cerrar sesión</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="form-section">
+          <div class="section-label">— AGREGAR / EDITAR</div>
+          <form id="movie-form">
+            <input type="hidden" id="editing-id" />
+
+            <div class="form-row">
+              <div class="form-group full">
+                <label for="movie-title">Título</label>
+                <input
+                  type="text"
+                  id="movie-title"
+                  placeholder="Ej: Interstellar"
+                  pattern=".*\S.*"
+                  title="El título no puede estar vacío ni contener solo espacios."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="movie-director">Director</label>
+                <input
+                  type="text"
+                  id="movie-director"
+                  placeholder="Ej: Christopher Nolan"
+                  pattern=".*\S.*"
+                  title="El nombre del director no puede estar vacío."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="movie-genre">Género</label>
+                <select id="movie-genre" required>
+                  <option value="">Seleccioná un género</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="movie-year">Año</label>
+                <input
+                  type="number"
+                  id="movie-year"
+                  placeholder="Ej: 2014"
+                  min="1888"
+                  max="2030"
+                  title="Por favor, ingresá un año válido entre 1888 y 2030."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="movie-duration">Duración (min)</label>
+                <input
+                  type="number"
+                  id="movie-duration"
+                  placeholder="Ej: 169"
+                  min="1"
+                  max="600"
+                  title="La duración debe ser mayor a 0 minutos."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full">
+                <label for="movie-synopsis">Sinopsis</label>
+                <textarea
+                  id="movie-synopsis"
+                  placeholder="Escribí una breve sinopsis..."
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit">Agregar Película</button>
+              <button
+                type="button"
+                id="btn-cancel"
+                class="btn-secondary hidden"
+              >
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="list-section">
+          <div class="section-label">— CATÁLOGO</div>
+          <div id="movies-count" class="movies-count"></div>
+          <div id="movies-grid" class="movies-grid">
+            <div class="loading">Cargando películas...</div>
+          </div>
+        </section>
+      </main>
+
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+          <p>¿Está seguro de que quiere eliminar esta película?</p>
+          <div class="modal-actions">
+            <button id="modal-confirm" class="btn-danger">Eliminar</button>
+            <button id="modal-cancel" class="btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- fin vista-app -->
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
