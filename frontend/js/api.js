@@ -149,6 +149,50 @@ async function getGenres() {
   }
 }
 
+// ── Reviews ────────────────────────────────────────────
+
+async function getReviews(movieId) {
+  try {
+    const res = await fetch(`${API_URL}/movies/${movieId}/reviews`, { headers: authHeaders() })
+    if (res.status === 401) { handleUnauthorized(); return [] }
+    return await res.json()
+  } catch (error) {
+    console.error('Error al obtener reseñas:', error)
+    return []
+  }
+}
+
+async function postReview(movieId, review) {
+  try {
+    const res = await fetch(`${API_URL}/movies/${movieId}/reviews`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify(review)
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error)
+    return data
+  } catch (error) {
+    console.error('Error al crear reseña:', error)
+    alert('Error: ' + error.message)
+    return null
+  }
+}
+
+async function deleteReview(id) {
+  try {
+    const res = await fetch(`${API_URL}/reviews/${id}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    })
+    if (!res.ok) throw new Error('No se pudo eliminar la reseña')
+    return true
+  } catch (error) {
+    console.error('Error al eliminar reseña:', error)
+    return false
+  }
+}
+
 // ── Token expirado ─────────────────────────────────────
 
 function handleUnauthorized() {

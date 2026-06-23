@@ -17,7 +17,7 @@ async function main() {
     });
   }
 
-  // Usuario demo
+  // Usuario demo como superadmin, para poder probar roles desde el arranque
   const hashedPassword = await bcrypt.hash("demo1234", 10);
   await prisma.user.upsert({
     where: { email: "demo@cineapp.com" },
@@ -26,6 +26,7 @@ async function main() {
       email: "demo@cineapp.com",
       password: hashedPassword,
       name: "Usuario Demo",
+      role: "superadmin",
     },
   });
 

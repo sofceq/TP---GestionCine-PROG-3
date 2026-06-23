@@ -239,6 +239,31 @@
           </div>
         </div>
       </div>
+
+      <div id="reviews-modal" class="modal-overlay hidden">
+        <div class="modal modal-reviews">
+          <div class="modal-reviews-header">
+            <h3 id="reviews-modal-title">Reseñas</h3>
+            <button id="btn-close-reviews" class="btn-close">✕</button>
+          </div>
+
+          <div id="reviews-list" class="reviews-list"></div>
+
+          <form id="review-form" class="review-form">
+            <label for="review-rating">Tu calificación</label>
+            <select id="review-rating" required>
+              <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+              <option value="4">⭐⭐⭐⭐ Muy buena</option>
+              <option value="3">⭐⭐⭐ Buena</option>
+              <option value="2">⭐⭐ Regular</option>
+              <option value="1">⭐ Mala</option>
+            </select>
+            <label for="review-comment">Comentario (opcional)</label>
+            <textarea id="review-comment" rows="2" placeholder="¿Qué te pareció la película?"></textarea>
+            <button type="submit">Publicar reseña</button>
+          </form>
+        </div>
+      </div>
     </div>
     <!-- fin vista-app -->
 

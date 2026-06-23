@@ -142,7 +142,9 @@ function renderMovies() {
         <span>⏱ ${movie.duration} min</span>
       </div>
       <div class="card-synopsis">${movie.synopsis}</div>
+      <div class="card-meta-reviews">⭐ ${movie._count?.reviews ?? 0} reseña${movie._count?.reviews === 1 ? "" : "s"}</div>
       <div class="card-actions">
+        <button class="btn-reviews" data-id="${movie.id}">💬 Reseñas</button>
         <button class="btn-edit" data-id="${movie.id}">✏ Editar</button>
         <button class="btn-delete" data-id="${movie.id}">✕ Eliminar</button>
       </div>
@@ -242,6 +244,99 @@ moviesGrid.addEventListener("click", async (e) => {
     pendingDeleteId = id;
     modalOverlay.classList.remove("hidden");
   }
+
+  if (btn.classList.contains("btn-reviews")) {
+    abrirModalReviews(id);
+  }
+});
+
+// ── Reviews ─────────────────────────────────────────────
+let reviewingMovieId = null;
+
+const reviewsModal = document.getElementById("reviews-modal");
+const reviewsList = document.getElementById("reviews-list");
+const reviewForm = document.getElementById("review-form");
+const reviewsModalTitle = document.getElementById("reviews-modal-title");
+
+async function abrirModalReviews(movieId) {
+  reviewingMovieId = movieId;
+  const movie = movies.find((m) => m.id === movieId);
+  reviewsModalTitle.textContent = movie ? `Reseñas — ${movie.title}` : "Reseñas";
+
+  reviewsList.innerHTML = '<div class="loading">Cargando reseñas...</div>';
+  reviewsModal.classList.remove("hidden");
+
+  const reviews = await getReviews(movieId);
+  renderReviews(reviews);
+}
+
+function renderReviews(reviews) {
+  const currentUser = getUser();
+
+  if (reviews.length === 0) {
+    reviewsList.innerHTML = `<p class="empty-reviews">Todavía no hay reseñas. ¡Sé el primero!</p>`;
+  } else {
+    reviewsList.innerHTML = reviews
+      .map((r) => {
+        const esPropia = currentUser && r.userId === currentUser.id;
+        const esStaff = currentUser && (currentUser.role === "admin" || currentUser.role === "superadmin");
+        const puedeBorrar = esPropia || esStaff;
+        return `
+        <div class="review-item">
+          <div class="review-header">
+            <span class="review-author">${r.user?.name || "Anónimo"}</span>
+            <span class="review-stars">${"⭐".repeat(r.rating)}</span>
+          </div>
+          ${r.comment ? `<p class="review-comment">${r.comment}</p>` : ""}
+          ${puedeBorrar ? `<button class="btn-delete-review" data-id="${r.id}">Eliminar</button>` : ""}
+        </div>
+      `;
+      })
+      .join("");
+  }
+
+  // ¿El usuario actual ya dejó una review en esta película?
+  const yaReviewed = currentUser && reviews.some((r) => r.userId === currentUser.id);
+  reviewForm.classList.toggle("hidden", yaReviewed);
+}
+
+reviewForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!reviewingMovieId) return;
+
+  const rating = parseInt(document.getElementById("review-rating").value);
+  const comment = document.getElementById("review-comment").value.trim();
+
+  const resultado = await postReview(reviewingMovieId, { rating, comment });
+  if (resultado) {
+    reviewForm.reset();
+    const movie = movies.find((m) => m.id === reviewingMovieId);
+    if (movie && movie._count) movie._count.reviews++;
+    renderMovies();
+    const reviews = await getReviews(reviewingMovieId);
+    renderReviews(reviews);
+  }
+});
+
+reviewsList?.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".btn-delete-review");
+  if (!btn) return;
+
+  if (!confirm("¿Eliminar esta reseña?")) return;
+
+  const ok = await deleteReview(parseInt(btn.dataset.id));
+  if (ok) {
+    const movie = movies.find((m) => m.id === reviewingMovieId);
+    if (movie && movie._count) movie._count.reviews--;
+    renderMovies();
+    const reviews = await getReviews(reviewingMovieId);
+    renderReviews(reviews);
+  }
+});
+
+document.getElementById("btn-close-reviews")?.addEventListener("click", () => {
+  reviewsModal.classList.add("hidden");
+  reviewingMovieId = null;
 });
 
 // ── Confirmar eliminación ─────────────────────────
